@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+
+const projects = [
+  {
+    id: 'seaforest',
+    idx: '01',
+    title: 'Seaforest Health',
+    subtitle: 'South Asian metabolic health clinic',
+    year: '2026',
+    status: 'In progress',
+    category: 'Healthcare',
+    color: 'var(--sage)',
+    link: '/projects/seaforest',
+  },
+  {
+    id: 'smarter',
+    idx: '02',
+    title: 'Clinical AI Workflows',
+    subtitle: 'Generative AI for physicians at Smarter Technologies',
+    year: '2026',
+    status: 'In progress',
+    category: 'AI · Health',
+    color: 'var(--sky)',
+    link: '/projects/smarter',
+  },
+  {
+    id: 'website',
+    idx: '03',
+    title: 'This Website',
+    subtitle: 'Personal portfolio — medicine × tech × art',
+    year: '2026',
+    status: 'In progress',
+    category: 'Design · Code',
+    color: 'var(--lavender)',
+    link: null,
+  },
+  {
+    id: 'youtube',
+    idx: '04',
+    title: 'YouTube Channel',
+    subtitle: 'Day-in-the-life vlogs and builds',
+    year: '2025',
+    status: 'In progress',
+    category: 'Video',
+    color: 'var(--peach)',
+    link: '/projects/youtube',
+  },
+  {
+    id: 'patio',
+    idx: '05',
+    title: 'Patio Sectional',
+    subtitle: 'Cedar patio furniture, hand-built',
+    year: '2025',
+    status: 'Complete',
+    category: 'Workshop',
+    color: 'var(--butter)',
+    link: '/projects/patio',
+  },
+  {
+    id: 'hard75',
+    idx: '06',
+    title: '75 Hard',
+    subtitle: 'Daily vlog + progress tracker for the 75-day challenge',
+    year: '2025',
+    status: 'In progress',
+    category: 'Health · Video',
+    color: 'var(--rose)',
+    link: '/projects/hard75',
+  },
+  {
+    id: 'pieces',
+    idx: '07',
+    title: 'Pieces',
+    subtitle: 'Co-Director of Product, Clinical Product Design',
+    year: '2024–2026',
+    status: 'Alumni',
+    category: 'Health · AI',
+    color: 'var(--sky)',
+    link: null,
+  },
+  {
+    id: 'uconn',
+    idx: '08',
+    title: 'UConn Health',
+    subtitle: 'Assistant Professor of Internal Medicine',
+    year: '2022–2025',
+    status: 'Alumni',
+    category: 'Medicine',
+    color: 'var(--sage)',
+    link: null,
+  },
+  {
+    id: 'wellow',
+    idx: '09',
+    title: 'Wellow Health',
+    subtitle: 'Co-Founder — digital health startup',
+    year: '2020–2022',
+    status: 'Alumni',
+    category: 'Health · Startup',
+    color: 'var(--peach)',
+    link: null,
+  },
+  {
+    id: 'mskcc',
+    idx: '10',
+    title: 'Memorial Sloan Kettering',
+    subtitle: 'Virtual surgical simulator for thoracic fellows',
+    year: '2012–2013',
+    status: 'Alumni',
+    category: 'Engineering',
+    color: 'var(--lavender)',
+    link: null,
+  },
+];
+---
+<Base title="Portfolio — Mohammod Arafat" activePage="portfolio">
+
+  <div class="pf-hero container">
+    <span class="eyebrow">Portfolio</span>
+    <h1 style="margin-top:16px;">The work.</h1>
+    <p class="pf-deck">Projects at the edge of medicine, technology, and craft — past and present.</p>
+  </div>
+
+  <div class="pf-body container">
+    <div class="pf-list">
+      {projects.map((p) => (
+        <div class="pf-row" data-status={p.status} data-category={p.category}>
+          <span class="pf-idx">{p.idx}</span>
+          <div class="pf-info">
+            <span class="pf-title">{p.link ? <a href={p.link}>{p.title}</a> : p.title}</span>
+            <span class="pf-sub">{p.subtitle}</span>
+          </div>
+          <span class="pf-year">{p.year}</span>
+          <span class={`pf-badge ${p.status === 'In progress' ? 'badge-active' : p.status === 'Complete' ? 'badge-done' : 'badge-alumni'}`}>{p.status}</span>
+          <span class="pf-cat">{p.category}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section id="contact" class="container" style="padding-top:40px;">
+    <div class="contact-card">
+      <span class="eyebrow" style="color:rgba(42,20,16,.6);">Let's talk</span>
+      <h2 style="margin-top:14px;">Working on something at the<br/>edge of medicine and code?</h2>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/arafatmd/" target="_blank" rel="noreferrer">LinkedIn <span style="opacity:.7;">↗</span></a>
+        <a class="btn btn-ghost" href="/blog">Read the blog</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .pf-hero { padding: 80px 28px 20px; }
+  .pf-deck { margin-top: 20px; font-size: 22px; color: var(--ink-2); max-width: 640px; }
+  .pf-body { padding-top: 40px; padding-bottom: 80px; }
+
+  .pf-list { border-top: 1px solid var(--hairline); }
+
+  .pf-row {
+    display: grid;
+    grid-template-columns: 48px 1fr 100px 120px 140px;
+    gap: 16px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--hairline);
+    transition: background .15s ease;
+  }
+  .pf-row:hover { background: var(--bg-elev); margin: 0 -28px; padding: 20px 28px; }
+
+  .pf-idx {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-4); letter-spacing: .06em;
+  }
+  .pf-info { display: flex; flex-direction: column; gap: 3px; }
+  .pf-title { font-weight: 600; font-size: 17px; }
+  .pf-title a { color: var(--ink); }
+  .pf-title a:hover { color: var(--accent); }
+  .pf-sub { font-size: 13px; color: var(--ink-3); }
+  .pf-year { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .pf-cat { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+
+  .pf-badge {
+    display: inline-flex; align-items: center;
+    padding: 4px 10px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid var(--hairline);
+  }
+  .badge-active { background: oklch(0.92 0.06 150); color: oklch(0.35 0.1 150); }
+  .badge-done   { background: oklch(0.92 0.06 230); color: oklch(0.35 0.1 230); }
+  .badge-alumni { background: var(--bg-elev); color: var(--ink-3); }
+
+  @media (max-width: 880px) {
+    .pf-row { grid-template-columns: 36px 1fr auto; }
+    .pf-year, .pf-cat { display: none; }
+    .pf-badge { grid-column: 3; }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base activePage="home">
+
+  <!-- ────────── Hero ────────── -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">MD · MPH · Builder · NYC</span>
+        <h1 style="margin-top:18px;">
+          Hi, I'm Arafat.<br/>
+          Engineer turned <em>physician</em><br/>
+          turned creator.
+        </h1>
+        <p class="role">
+          I build generative-AI workflows for clinicians by day. By
+          weekend I'm in the workshop, on a barbell, or filming
+          something honest about the work.
+        </p>
+        <div class="hero-tags">
+          <span class="tag"><span class="tag-dot" style="background:var(--sage)"></span>Medicine</span>
+          <span class="tag"><span class="tag-dot" style="background:var(--sky)"></span>Tech</span>
+          <span class="tag"><span class="tag-dot" style="background:var(--lavender)"></span>Art</span>
+          <span class="tag"><span class="tag-dot" style="background:var(--peach)"></span>Workshop</span>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/portfolio">See the work <span style="opacity:.7;">→</span></a>
+          <a class="btn btn-ghost" style="background:var(--bg-elev);color:var(--ink);border-color:var(--hairline);" href="/blog">Read the blog</a>
+        </div>
+      </div>
+
+      <!-- Memoji stage -->
+      <div class="memoji-stage" aria-hidden="false">
+        <div class="memoji-ring" style="width:96%;height:96%;"></div>
+        <div class="memoji-ring" style="width:78%;height:78%;"></div>
+        <div class="memoji-ring" style="width:58%;height:58%;"></div>
+
+        <div class="memoji-blob b1"></div>
+        <div class="memoji-blob b2"></div>
+        <div class="memoji-blob b3"></div>
+
+        <div class="memoji-disc">
+          <!-- Replace /assets/memoji.png with your own Memoji (PNG, transparent background) -->
+          <img id="hero-memoji" src="/assets/memoji.png" alt="Mohammod Arafat memoji" onerror="this.style.display='none'" />
+        </div>
+
+        <div class="memoji-orbits">
+          <span class="orbit-chip c1"><span class="em">🩺</span>Internal Medicine</span>
+          <span class="orbit-chip c2"><span class="em">⚙️</span>Generative AI</span>
+          <span class="orbit-chip c3"><span class="em">🪚</span>Cedar &amp; canvas</span>
+          <span class="orbit-chip c4"><span class="em">🎥</span>On camera</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────── About blurb ────────── -->
+  <section class="about-blurb">
+    <div class="about-blurb-inner">
+      <div class="venn" aria-hidden="true">
+        <div class="venn-circle venn-medicine"><span class="lbl">Medicine</span></div>
+        <div class="venn-circle venn-tech"><span class="lbl">Technology</span></div>
+        <div class="venn-circle venn-art"><span class="lbl">Art</span></div>
+        <div class="venn-core">
+          <span class="glyph">Where I work</span>
+          what I make
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 style="margin-top:14px;">I live at the<br/><em>intersection</em> of medicine,<br/>tech, and art.</h2>
+        <p>I trained as a biomedical engineer, became an internal medicine physician, and picked up an MPH along the way. Today I build generative-AI products for clinicians — doing the prompt engineering, the design, and the code.</p>
+        <p>The work I'm proudest of sits where those three disciplines overlap. A clinic UI is a medical decision <em>and</em> a piece of software <em>and</em> an aesthetic argument about what a doctor's day should feel like. I like merging the three to develop products that don't feel like compromises.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────── Contact ────────── -->
+  <section id="contact" class="container">
+    <div class="contact-card">
+      <span class="eyebrow" style="color:rgba(42,20,16,.6);">Let's talk</span>
+      <h2 style="margin-top:14px;">Working on something at the<br/>edge of medicine and code?</h2>
+      <p>I'm always up for a coffee with people who are building. Tell me what you're making.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/arafatmd/" target="_blank" rel="noreferrer">LinkedIn <span style="opacity:.7;">↗</span></a>
+        <a class="btn btn-ghost" href="/blog">Read the blog</a>
+        <a class="btn btn-ghost" href="mailto:hello@arafat.md">Say hi by email</a>
+      </div>
+    </div>
+  </section>
+
+</Base>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<h1>Astro</h1>
+	</body>
+</html>

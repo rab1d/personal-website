@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  type: string;
+}
+const { title, date, type } = Astro.props;
+const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title={`${title} — Mohammod Arafat`} activePage="blog">
+  <article class="post-page container" style="padding-top:80px;padding-bottom:120px;max-width:720px;">
+    <a class="back-link" href="/blog">← Blog</a>
+    <div class="post-header" style="margin-top:32px;">
+      <span class="type-chip" data-type={type}>{type}</span>
+      <h1 style="margin-top:16px;font-size:clamp(36px,5vw,64px);">{title}</h1>
+      <p class="post-date" style="margin-top:14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-3);letter-spacing:.08em;">{dateStr}</p>
+    </div>
+    <div class="post-body" style="margin-top:48px;">
+      <slot />
+    </div>
+  </article>
+</Base>

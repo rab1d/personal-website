@@ -1,0 +1,213 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+function formatDate(d: Date) {
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function videoId(url: string) {
+  const m = url.match(/(?:youtu\.be\/|v=|\/embed\/)([^?&]+)/);
+  return m ? m[1] : null;
+}
+---
+<Base title="Blog — Mohammod Arafat" activePage="blog">
+
+  <div class="bl-hero container">
+    <span class="eyebrow">Blog · Vlog</span>
+    <h1 style="margin-top:16px;">What I'm making.</h1>
+    <div class="bl-filter-row">
+      <button class="bl-chip active" data-filter="all">All</button>
+      <button class="bl-chip" data-filter="note">Notes</button>
+      <button class="bl-chip" data-filter="video">Videos</button>
+      <button class="bl-chip" data-filter="photo">Photos</button>
+      <button class="bl-chip" data-filter="quote">Quotes</button>
+      <button class="bl-chip" data-filter="build-log">Build logs</button>
+      <button class="bl-chip" data-filter="link">Links</button>
+    </div>
+  </div>
+
+  <div class="bl-feed container" id="bl-feed">
+    {posts.map((post) => {
+      const { type, title, date, videoUrl, images, quote, attribution, url, excerpt, caption, tags } = post.data;
+      const slug = post.id;
+
+      return (
+        <article class="bl-card" data-type={type}>
+          <span class="type-chip" data-type={type}>{type}</span>
+
+          {type === 'video' && videoUrl && (() => {
+            const vid = videoId(videoUrl);
+            const thumb = vid ? `https://img.youtube.com/vi/${vid}/hqdefault.jpg` : null;
+            return (
+              <a href={`/blog/${slug}`} class="bl-card-inner">
+                <div class="bl-video-thumb">
+                  {thumb ? <img src={thumb} alt={title} /> : <div class="bl-video-placeholder"></div>}
+                  <div class="bl-play"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.5l10 5.5-10 5.5V4.5z"/></svg></div>
+                </div>
+                <h3>{title}</h3>
+                {caption && <p>{caption}</p>}
+              </a>
+            );
+          })()}
+
+          {type === 'photo' && images && images.length > 0 && (
+            <a href={`/blog/${slug}`} class="bl-card-inner">
+              <div class="bl-photo-hero">
+                <img src={images[0]} alt={title} />
+              </div>
+              {title && <h3>{title}</h3>}
+              {caption && <p>{caption}</p>}
+            </a>
+          )}
+
+          {type === 'quote' && (
+            <div class="bl-quote">
+              <blockquote>"{quote}"</blockquote>
+              {attribution && <cite>— {attribution}</cite>}
+            </div>
+          )}
+
+          {type === 'link' && url && (
+            <a href={url} target="_blank" rel="noreferrer" class="bl-card-inner bl-link-card">
+              <h3>{title} <span class="ext-arrow">↗</span></h3>
+              {excerpt && <p>{excerpt}</p>}
+              <span class="link-domain">{new URL(url).hostname}</span>
+            </a>
+          )}
+
+          {(type === 'note' || type === 'build-log') && (
+            <a href={`/blog/${slug}`} class="bl-card-inner">
+              <h3>{title}</h3>
+            </a>
+          )}
+
+          <div class="bl-meta">
+            <time>{formatDate(date)}</time>
+            {tags && tags.map((t: string) => <span class="bl-tag">#{t}</span>)}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+</Base>
+
+<style>
+  .bl-hero { padding: 80px 28px 20px; }
+  .bl-filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .bl-chip {
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--bg-elev);
+    font-size: 13px; color: var(--ink-2);
+    cursor: pointer; transition: background .15s ease, color .15s ease;
+  }
+  .bl-chip:hover, .bl-chip.active {
+    background: var(--ink); color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .bl-feed {
+    padding-top: 40px;
+    padding-bottom: 100px;
+    display: flex; flex-direction: column; gap: 24px;
+    max-width: 680px;
+  }
+
+  .bl-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .bl-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+  .bl-card-inner { display: block; text-decoration: none; color: inherit; }
+  .bl-card-inner h3 { margin-top: 14px; font-size: 22px; font-family: var(--font-display); font-weight: 500; }
+  .bl-card-inner p { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+
+  .bl-video-thumb {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: var(--bg-card);
+  }
+  .bl-video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .bl-video-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, var(--peach), var(--lavender)); }
+  .bl-play {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    background: rgba(0,0,0,.25);
+  }
+  .bl-play svg { width: 48px; height: 48px; color: #fff; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+
+  .bl-photo-hero { border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 4/3; }
+  .bl-photo-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+  .bl-quote blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(24px, 4vw, 36px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 14px 0 0;
+    letter-spacing: -0.02em;
+  }
+  .bl-quote cite { display: block; margin-top: 14px; font-size: 13px; color: var(--ink-3); font-style: normal; font-family: var(--font-mono); }
+
+  .bl-link-card { border-left: 3px solid var(--accent); padding-left: 14px; }
+  .bl-link-card h3 { margin-top: 0; }
+  .ext-arrow { opacity: .5; font-size: .8em; }
+  .link-domain { display: block; margin-top: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+
+  .bl-meta {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: .06em;
+  }
+  .bl-tag { color: var(--accent); }
+
+  .type-chip {
+    display: inline-flex;
+    padding: 4px 10px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    border: 1px solid var(--hairline);
+    background: var(--bg-card);
+    color: var(--ink-3);
+  }
+  [data-type="video"]     { background: oklch(0.92 0.06 230); color: oklch(0.38 0.1 230); }
+  [data-type="photo"]     { background: oklch(0.92 0.06 150); color: oklch(0.38 0.1 150); }
+  [data-type="quote"]     { background: oklch(0.92 0.06 300); color: oklch(0.38 0.1 300); }
+  [data-type="build-log"] { background: oklch(0.92 0.07 50);  color: oklch(0.38 0.1 50);  }
+  [data-type="link"]      { background: oklch(0.92 0.07 95);  color: oklch(0.38 0.1 95);  }
+  [data-type="note"]      { background: var(--bg-elev); color: var(--ink-3); }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.bl-chip');
+  const cards = document.querySelectorAll<HTMLElement>('.bl-card');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.type === filter) ? '' : 'none';
+      });
+    });
+  });
+</script>

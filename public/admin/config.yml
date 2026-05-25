@@ -1,0 +1,103 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: blog
+    label: Blog / Vlog
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - label: Post type
+        name: type
+        widget: select
+        options:
+          - { label: "✏️ Note", value: note }
+          - { label: "🎥 Video", value: video }
+          - { label: "📷 Photo", value: photo }
+          - { label: "💬 Quote", value: quote }
+          - { label: "🔨 Build Log", value: build-log }
+          - { label: "🔗 Link", value: link }
+
+      - label: Title
+        name: title
+        widget: string
+        required: false
+        hint: "Leave blank for quote posts"
+
+      - label: Date
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD"
+
+      - label: Video URL
+        name: videoUrl
+        widget: string
+        required: false
+        hint: "YouTube or Vimeo URL (for video posts)"
+        condition:
+          field: type
+          value: video
+
+      - label: Caption
+        name: caption
+        widget: string
+        required: false
+
+      - label: Images
+        name: images
+        widget: list
+        required: false
+        hint: "For photo posts — upload images and paste their URLs"
+        field:
+          label: Image URL
+          name: src
+          widget: image
+
+      - label: Quote
+        name: quote
+        widget: string
+        required: false
+        hint: "The quote text (for quote posts)"
+
+      - label: Attribution
+        name: attribution
+        widget: string
+        required: false
+        hint: "Who said it"
+
+      - label: Link URL
+        name: url
+        widget: string
+        required: false
+        hint: "The external URL (for link posts)"
+
+      - label: Excerpt
+        name: excerpt
+        widget: text
+        required: false
+        hint: "Short description of the linked page"
+
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        hint: "Comma-separated tags, no # needed"
+
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        hint: "Draft posts won't appear on the site"
+
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
+        hint: "Optional body text (for note and build-log posts)"

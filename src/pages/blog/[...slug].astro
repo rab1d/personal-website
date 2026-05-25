@@ -1,0 +1,110 @@
+---
+import Post from '../../layouts/Post.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { type, title, date, videoUrl, images, quote, attribution, caption } = post.data;
+
+function videoEmbedUrl(url: string) {
+  const ytMatch = url.match(/(?:youtu\.be\/|v=|\/embed\/)([^?&]+)/);
+  if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+  const vmMatch = url.match(/vimeo\.com\/(\d+)/);
+  if (vmMatch) return `https://player.vimeo.com/video/${vmMatch[1]}`;
+  return url;
+}
+---
+<Post title={title} date={date} type={type}>
+
+  {type === 'video' && videoUrl && (
+    <div class="embed-wrap">
+      <iframe
+        src={videoEmbedUrl(videoUrl)}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  )}
+
+  {type === 'photo' && images && (
+    <div class="photo-grid">
+      {images.map((src: string) => <img src={src} alt="" loading="lazy" />)}
+    </div>
+  )}
+
+  {type === 'quote' && (
+    <div class="solo-quote">
+      <blockquote>"{quote}"</blockquote>
+      {attribution && <cite>— {attribution}</cite>}
+    </div>
+  )}
+
+  {caption && <p class="media-caption">{caption}</p>}
+
+  <div class="prose">
+    <Content />
+  </div>
+
+</Post>
+
+<style>
+  .embed-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-card);
+    margin-bottom: 32px;
+  }
+  .embed-wrap iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .photo-grid img { border-radius: var(--radius-sm); width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+  .solo-quote blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  .solo-quote cite { font-size: 15px; color: var(--ink-3); font-style: normal; font-family: var(--font-mono); }
+
+  .media-caption { font-size: 14px; color: var(--ink-3); margin-top: -16px; margin-bottom: 32px; }
+
+  .prose { line-height: 1.7; }
+  .prose h2, .prose h3 { font-family: var(--font-display); margin-top: 40px; }
+  .prose p { margin-top: 20px; font-size: 18px; color: var(--ink-2); }
+  .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .prose img { border-radius: var(--radius-sm); margin: 32px 0; }
+  .prose code { font-family: var(--font-mono); font-size: .88em; background: var(--bg-elev); padding: 2px 6px; border-radius: 4px; }
+  .prose pre { background: var(--bg-elev); border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-3);
+    transition: color .15s ease;
+  }
+  .back-link:hover { color: var(--ink); }
+</style>
